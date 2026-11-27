@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCheck Motors — Carros, Injeção Automática &amp; Peças</title>
+  <meta name="description" content="Empresa especializada em carros, sistemas de injeção automática eletrônica, marcas automotivas e peças de todos os tipos." />
+  <meta name="theme-color" content="#e9e9e9" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Camada Decorativa: Coordenadas Técnicas Manuscritas (Liu Jian Mao Cao) -->
+  <div id="decor" aria-hidden="true">
+    <span class="coord coord--1" data-speed="0.08">V8 · 4.0L</span>
+    <span class="coord coord--2" data-speed="0.12">EFI · OBD-II</span>
+    <span class="coord coord--3" data-speed="0.06">620 Nm</span>
+    <span class="coord coord--4" data-speed="0.10">ECU · GDI</span>
+    <span class="coord coord--5" data-speed="0.09">7200 rpm</span>
+    <span class="coord coord--6" data-speed="0.07">ABS · ZF8</span>
+  </div>
+
+  <!-- Bússola de Progresso de Rolagem -->
+  <aside class="decor__compass" aria-hidden="true">
+    <span class="compass__label">Telemetria</span>
+    <div class="compass__track">
+      <div class="compass__fill" id="compass-fill"></div>
+    </div>
+    <span class="compass__pct" id="compass-pct">00%</span>
+  </aside>
+
+  <!-- Cabeçalho Fixo sobre Grade de Papel -->
+  <header class="site-header">
+    <div class="header__left">
+      <a class="header__logo" href="#inicio">AutoCheck Motors</a>
+      <span class="header__edition">Edição 2026</span>
+    </div>
+
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Navegação Principal">
+        <a class="header__link is-active" href="#inicio">Visão Geral</a>
+        <a class="header__link" href="#catalogo">Catálogo &amp; Injeção</a>
+        <a class="header__link" href="#marcas">Marcas</a>
+        <a class="header__link" href="#sobre">Sobre</a>
+        <a class="header__link" href="#contato">Cotação</a>
+      </nav>
+
+      <a class="header__pill-outline" href="#catalogo">
+        <span>Injeção &amp; Peças</span>
+      </a>
+    </div>
+
+    <div class="header__actions">
+      <button class="header__buy" id="open-quote-btn" type="button">
+        <span>Orçamento</span>
+        <span class="header__quote-count" id="quote-count">0</span>
+      </button>
+      <span class="header__price">24h</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         01. HERO
+         ============================================================ -->
+    <section class="hero container" id="inicio">
+      <div class="hero__top">
+        <p class="hero__kicker">
+          Engenharia automotiva, <em>injeção automática</em> e peças originais sobre papel técnico.
+        </p>
+        <span class="hero__meta-tag">Estoque Nacional &amp; Importado</span>
+      </div>
+
+      <div class="hero__center">
+        <h1 class="hero__title">
+          <span class="hero__title-row">
+            <span>AutoCheck</span>
+            <span>Motors</span>
+          </span>
+          <span class="hero__title-row hero__title-row--2">
+            <span>Injeção</span>
+            <span>&amp; Peças</span>
+          </span>
+        </h1>
+
+        <div class="hero__emblem-wrap">
+          <!-- Ilustração Técnica Vetorial de Motor / Bico Injetor & Silhueta Automotiva -->
+          <svg class="hero__engine-svg" viewBox="0 0 640 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Desenho técnico automotivo">
+            <line x1="20" y1="205" x2="620" y2="205" stroke="#000" stroke-width="0.75" stroke-dasharray="4 4"/>
+            <path d="M75 170 L110 120 L215 95 L380 92 L495 122 L565 142 L572 170 Z" stroke="#000" stroke-width="1.5" fill="rgba(215,215,215,0.45)"/>
+            <path d="M210 122 L245 100 L375 98 L445 122 Z" stroke="#00846a" stroke-width="1.2" fill="rgba(0,132,106,0.08)"/>
+            <circle cx="165" cy="172" r="32" fill="#e9e9e9" stroke="#000" stroke-width="2"/>
+            <circle cx="165" cy="172" r="18" stroke="#00846a" stroke-width="1.2"/>
+            <circle cx="165" cy="172" r="5" fill="#000"/>
+            <circle cx="475" cy="172" r="32" fill="#e9e9e9" stroke="#000" stroke-width="2"/>
+            <circle cx="475" cy="172" r="18" stroke="#00846a" stroke-width="1.2"/>
+            <circle cx="475" cy="172" r="5" fill="#000"/>
+            <!-- Diagrama de Injeção Automática -->
+            <rect x="275" y="34" width="90" height="44" rx="4" fill="#e9e9e9" stroke="#00846a" stroke-width="1.5"/>
+            <text x="320" y="54" text-anchor="middle" font-family="monospace" font-size="11" fill="#00846a" font-weight="bold">ECU · EFI</text>
+            <text x="320" y="69" text-anchor="middle" font-family="monospace" font-size="9" fill="#000">12V AUTO-INJ</text>
+            <line x1="295" y1="78" x2="295" y2="95" stroke="#00846a" stroke-width="1.2"/>
+            <line x1="320" y1="78" x2="320" y2="94" stroke="#00846a" stroke-width="1.2"/>
+            <line x1="345" y1="78" x2="345" y2="93" stroke="#00846a" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__byline">
+          <em class="hero__byline-lead">Especialistas em</em>
+          <span class="hero__byline-name">Veículos, Injeção Eletrônica &amp; Autopeças Multimarca</span>
+        </p>
+
+        <a class="hero__scroll" href="#manifesto">
+          <span>Explorar catálogo</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02. MANIFESTO (Scroll Ink Reveal)
+         ============================================================ -->
+    <section class="intro container" id="manifesto">
+      <div class="intro__meta">
+        <span>Carros, Injeção Automática e Reposição Completa.</span>
+        <span class="intro__meta-place">São Paulo · Envio para todo o Brasil</span>
+      </div>
+
+      <div class="intro__manifesto" id="manifesto-text">
+        Cada automóvel exige precisão absoluta: da <span class="intro__badge">Injeção Automática</span> multiponto aos módulos de alta pressão, reunimos carros selecionados, marcas consagradas e peças de todos os tipos para manter sua máquina no máximo desempenho.
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. CATÁLOGO INTERATIVO & TABELA TÉCNICA
+         ============================================================ -->
+    <section class="catalog container" id="catalogo">
+      <p class="section-eyebrow">Catálogo Geral · 01</p>
+
+      <div class="catalog__header">
+        <h2 class="book__claim">
+          Injeção eletrônica automática, motores, freios e veículos selecionados.
+        </h2>
+        <p class="book__synopsis">
+          Trabalhamos com <em class="book__em">peças originais e de alta performance</em> para veículos nacionais e importados. De bicos injetores e bombas de alta pressão a kits completos de suspensão, transmissão automática e carros revisados com garantia de procedência.
+        </p>
+      </div>
+
+      <!-- Tabela Resumo de Especialidades (--table-fill) -->
+      <div class="catalog-card">
+        <div class="catalog-card__top">
+          <span class="book__pricing-header">Categorias Principais · Disponibilidade Imediata</span>
+          <span class="book__kindle-note">(*) Garantia de fábrica e laudo técnico em todas as peças</span>
+        </div>
+
+        <div class="spec-rows">
+          <div class="spec-row">
+            <div class="spec-row__info">
+              <h4>Sistemas de Injeção Automática</h4>
+              <p>Bicos injetores GDI/Multiponto, ECU, Corpo TBI, Bombas HPFP</p>
+            </div>
+            <span class="spec-row__price">A partir de R$ 280</span>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__info">
+              <h4>Motor &amp; Câmbio Automático</h4>
+              <p>Pistões forjados, turbinas, kits DSG/ZF, embreagens duplas</p>
+            </div>
+            <span class="spec-row__price">A partir de R$ 890</span>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__info">
+              <h4>Suspensão, Freios &amp; Elétrica</h4>
+              <p>Coilovers, discos ventilados Brembo, módulos ABS, alternadores</p>
+            </div>
+            <span class="spec-row__price">A partir de R$ 340</span>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__info">
+              <h4>Carros Revisados &amp; Esportivos</h4>
+              <p>Sedãs executivos, SUVs, hatches esportivos e utilitários 4x4</p>
+            </div>
+            <span class="spec-row__price">Sob consulta</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros e Busca -->
+      <div class="catalog__controls">
+        <div class="filter-pills" role="tablist" aria-label="Filtrar por categoria">
+          <button class="filter-pill is-active" data-filter="all" type="button">Todos os Itens</button>
+          <button class="filter-pill" data-filter="injecao" type="button">Injeção Automática</button>
+          <button class="filter-pill" data-filter="pecas" type="button">Motor &amp; Mecânica</button>
+          <button class="filter-pill" data-filter="freios" type="button">Freios &amp; Suspensão</button>
+          <button class="filter-pill" data-filter="carros" type="button">Carros</button>
+        </div>
+
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="catalog-search"
+            class="book__input"
+            placeholder="Buscar peça, marca ou modelo..."
+            aria-label="Buscar no catálogo"
+          />
+        </div>
+      </div>
+
+      <!-- Grade de Produtos -->
+      <div class="product-grid" id="product-grid">
+        <!-- Preenchido via js/app.js -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04. MARCAS DE CARROS E FABRICANTES OEM
+         ============================================================ -->
+    <section class="brands-section container" id="marcas">
+      <div class="brands-top">
+        <div>
+          <p class="section-eyebrow">Montadoras &amp; Fabricantes · 02</p>
+          <h2 class="brands-title">Marcas de carros e peças homologadas.</h2>
+        </div>
+
+        <div class="book__arrows">
+          <button class="book__arrow book__arrow--prev" id="brands-prev" type="button" aria-label="Anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button class="book__arrow book__arrow--next" id="brands-next" type="button" aria-label="Próximo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="brands-track" id="brands-track">
+        <article class="brand-card">
+          <span class="brand-card__type">Montadora · Alemã</span>
+          <h3 class="brand-card__name">Porsche &amp; Audi</h3>
+          <p class="brand-card__detail">Injeção direta FSI/TFSI, câmbios PDK/S-Tronic, discos cerâmicos e veículos revisados.</p>
+        </article>
+        <article class="brand-card">
+          <span class="brand-card__type">Montadora · Alemã</span>
+          <h3 class="brand-card__name">BMW &amp; Mercedes</h3>
+          <p class="brand-card__detail">Módulos DME, bombas de alta pressão, suspensão pneumática e sedans executivos.</p>
+        </article>
+        <article class="brand-card">
+          <span class="brand-card__type">Fabricante · Injeção</span>
+          <h3 class="brand-card__name">Bosch &amp; Delphi</h3>
+          <p class="brand-card__detail">Bicos injetores eletrônicos, sensores MAF/MAP, sondas lambda e centrais de injeção automática.</p>
+        </article>
+        <article class="brand-card">
+          <span class="brand-card__type">Montadora · Japonesa</span>
+          <h3 class="brand-card__name">Toyota &amp; Honda</h3>
+          <p class="brand-card__detail">Sistemas VTEC/D-4S, transmissões CVT e automáticas, picapes 4x4 e sedãs de alta durabilidade.</p>
+        </article>
+        <article class="brand-card">
+          <span class="brand-card__type">Fabricante · Performance</span>
+          <h3 class="brand-card__name">Brembo &amp; ZF</h3>
+          <p class="brand-card__detail">Pinças monobloco, discos perfurados, caixas de direção e transmissões automáticas de 8 marchas.</p>
+        </article>
+        <article class="brand-card">
+          <span class="brand-card__type">Montadora · Nacional/Global</span>
+          <h3 class="brand-card__name">VW, Ford, GM &amp; Fiat</h3>
+          <p class="brand-card__detail">Linha completa de reposição Flex/Turbo, kits de correia, bobinas e veículos seminovos selecionados.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05. SOBRE & FUNDADOR (Com Fundador.jpg)
+         ============================================================ -->
+    <section class="author container" id="sobre">
+      <p class="section-eyebrow">Sobre a Empresa · 03</p>
+
+      <div class="author__grid">
+        <div class="author__photo-wrap">
+          <img
+            src="img/Fundador.jpg"
+            alt="Foto do fundador da AutoCheck Motors & Peças"
+            class="author__photo"
+          />
+          <div class="author__photo-caption">
+            <span>Fundador &amp; Diretor Técnico</span>
+            <span class="author__caption-date">AUTOCHECK · 2026</span>
+          </div>
+        </div>
+
+        <div class="author__content">
+          <p class="author__origin">SÃO PAULO, BRASIL · ENGENHARIA AUTOMOTIVA</p>
+          <h2 class="author__heading">Sobre o Fundador &amp; Nossa Missão</h2>
+
+          <p class="author__bio">
+            Nascida da paixão pela engenharia mecânica e pela <em>injeção eletrônica de precisão</em>, a AutoCheck Motors foi fundada para unir em um só lugar a curadoria de <em>automóveis selecionados</em> e um estoque completo de peças de todos os tipos.
+            <br><br>
+            Sob liderança direta de nosso fundador, cada componente — de um simples sensor de rotação a uma <em>central de injeção automática</em> ou um veículo completo — passa por inspeção rigorosa em bancada antes de chegar à sua oficina ou garagem.
+          </p>
+
+          <div class="author__sig">
+            <span class="author__name">AUTOCHECK MOTORS &amp; PEÇAS</span>
+            <span class="author__role">Curadoria Automotiva &amp; Injeção Eletrônica</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="author__polaroids">
+        <div class="polaroid">
+          <div class="polaroid__box">
+            <span class="polaroid__stat">+18.500</span>
+          </div>
+          <div class="polaroid__caption">
+            <span>Peças catalogadas em estoque</span>
+            <strong>OEM</strong>
+          </div>
+        </div>
+
+        <div class="polaroid">
+          <div class="polaroid__box">
+            <span class="polaroid__stat">32+</span>
+          </div>
+          <div class="polaroid__caption">
+            <span>Marcas de carros atendidas</span>
+            <strong>MULTIMARCA</strong>
+          </div>
+        </div>
+
+        <div class="polaroid">
+          <div class="polaroid__box">
+            <span class="polaroid__stat">100%</span>
+          </div>
+          <div class="polaroid__caption">
+            <span>Testado em bancada eletrônica</span>
+            <strong>GARANTIA</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06. STATEMENT / CLAIM
+         ============================================================ -->
+    <section class="claim-section container">
+      <h2 class="claim__line">Precisão mecânica,</h2>
+      <p class="claim__line claim__line--b">injeção automática e procedência.</p>
+    </section>
+
+    <!-- ============================================================
+         07. COTAÇÃO RÁPIDA / NEWSLETTER & FOOTER
+         ============================================================ -->
+    <section class="newsletter container" id="contato">
+      <div class="newsletter__grid">
+        <div>
+          <p class="section-eyebrow">Atendimento Direto · 04</p>
+          <h2 class="newsletter__title">
+            Receba nossa tabela técnica ou solicite uma peça específica por e-mail.
+          </h2>
+        </div>
+
+        <div>
+          <form class="book__form" id="quote-form">
+            <input
+              type="email"
+              class="book__input"
+              id="quote-email"
+              placeholder="Seu melhor e-mail ou código da peça"
+              required
+            />
+            <button type="submit" class="book__send" id="quote-submit">
+              Enviar
+            </button>
+          </form>
+          <p class="book__consent" id="quote-feedback">
+            (*) Respondemos cotações de peças e veículos em até 2 horas úteis para todo o Brasil.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer container">
+      <span class="footer__mark">AutoCheck Motors &amp; Peças</span>
+      <span>Carros · Injeção Automática · Peças de Todos os Tipos</span>
+      <span>© 2026 — Todos os direitos reservados</span>
+    </footer>
+  </main>
+
+  <!-- Modal de Inspeção de Peça/Veículo (Dark Scrim #000000d1) -->
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">×</button>
+      <p class="section-eyebrow" id="modal-category">Categoria</p>
+      <h2 class="author__heading" id="modal-title">Nome do Item</h2>
+      <p class="product-card__desc" id="modal-desc" style="margin-top: 1.2rem;"></p>
+
+      <div class="modal-specs" id="modal-specs"></div>
+
+      <div class="product-card__footer">
+        <span class="product-card__price" id="modal-price">R$ 0,00</span>
+        <button class="header__buy" id="modal-add-btn" type="button">Adicionar ao Orçamento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal do Carrinho de Orçamento -->
+  <div class="modal-overlay" id="quote-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+      <button class="modal-close" id="quote-modal-close" type="button" aria-label="Fechar">×</button>
+      <p class="section-eyebrow">Lista de Orçamento</p>
+      <h2 class="author__heading" id="quote-modal-title">Itens Selecionados</h2>
+
+      <div class="quote-list" id="quote-list"></div>
+
+      <div class="product-card__footer">
+        <span class="product-card__price" id="quote-total">Total estimado: R$ 0,00</span>
+        <button class="header__buy" id="quote-finish-btn" type="button">Finalizar Cotação</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
